@@ -30,7 +30,9 @@ Markdown wiki covering threat models, architecture principles, and curated refer
 │   ├── 03-architecture-principles.md
 │   ├── 04-identity-and-access.md
 │   ├── 05-isolation-sandboxing.md
-│   └── … (more sections as they land)
+│   ├── 06-tools-mcp-security.md
+│   ├── 07-memory-context.md
+│   └── 08-observability-audit.md
 ├── resources/
 │   └── awesome-links.md
 └── templates/                 # future threat-model / risk-register templates
