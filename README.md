@@ -1,9 +1,78 @@
-# База знаний архитектора ИБ: Защита платформы AI-агентов
+# AI Security Architect KB
 
-**Версия**: 0.1 (черновик)  
-**Дата создания**: 2026-12-05  
-**Автор**: Andrey Lezhnin (cuthbertnogood)  
-**Назначение**: Практическая база знаний для архитектора информационной безопасности по проектированию, оценке и защите платформ AI-агентов (агентных систем, multi-agent, tool-using, MCP и т.д.).
+Practical knowledge base for securing AI-agent platforms (multi-agent systems, tool-using agents, MCP, and related stacks).
+
+Markdown wiki covering threat models, architecture principles, and curated references — grounded in [OWASP Agentic](https://genai.owasp.org/), [MITRE ATLAS](https://atlas.mitre.org/), and related public standards.
+
+| | |
+| --- | --- |
+| **Audience** | Security architects and builders shipping agent platforms |
+| **Format** | Markdown docs + resource links |
+| **License** | MIT |
+
+## What’s inside
+
+- Threat models (OWASP Agentic Top 10, MITRE ATLAS, …)
+- Defense patterns: isolation, least privilege, zero trust for agents
+- Notes from real implementations (GitHub Agentic Workflows, OWASP guides)
+- Links to standards, tools, and research
+- Room for checklists and templates
+
+## Structure
+
+```
+├── README.md
+├── CONTRIBUTING.md
+├── LICENSE
+├── docs/
+│   ├── 01-overview.md
+│   ├── 02-threat-models.md
+│   ├── 03-architecture-principles.md
+│   ├── 04-identity-and-access.md
+│   ├── 05-isolation-sandboxing.md
+│   └── … (more sections as they land)
+├── resources/
+│   └── awesome-links.md
+└── templates/                 # future threat-model / risk-register templates
+```
+
+## How to use
+
+1. Start with `docs/01-overview.md` and `docs/02-threat-models.md`.
+2. Read architecture principles in `docs/03-architecture-principles.md`.
+3. Apply to your stack: identity, sandbox, tools, memory, audit.
+4. Contribute via Issues / PRs — keep citations to primary sources.
+
+## Related projects
+
+- [Awesome Agentic AI Security](https://github.com/natnew/Awesome-Agentic-AI-Security)
+- [ai-security-wiki (DASF)](https://github.com/MathBorgess/ai-security-wiki)
+- [OWASP Secure Agent Playbook](https://github.com/OWASP/secure-agent-playbook)
+- [OWASP AI Exchange](https://owaspai.org/)
+- [AI Security Corpus](https://github.com/AnthonyHerman/ai-security-corpus)
+- [GitHub Agentic Workflows Security Architecture Spec](https://github.com/github/gh-aw/blob/main/specs/security-architecture-spec.md)
+
+## Key external sources
+
+- OWASP Top 10 for Agentic Applications
+- MITRE ATLAS
+- NIST AI RMF / Generative AI Profile
+- GitHub docs on agentic security
+- OWASP GenAI Security Project
+
+Full link list: `resources/awesome-links.md`.
+
+---
+
+# База знаний архитектора ИБ: защита платформы AI-агентов
+
+Практическая база знаний по проектированию, оценке и защите платформ AI-агентов (multi-agent, tool-using, MCP и т.д.).
+
+| | |
+| --- | --- |
+| **Аудитория** | Архитекторы ИБ и разработчики агентных платформ |
+| **Формат** | Markdown-вики + ссылки |
+| **Лицензия** | MIT |
 
 ## Цель
 
@@ -14,26 +83,22 @@
 - Ссылки на источники, стандарты, инструменты и исследования
 - Чек-листы, шаблоны и рекомендации для архитектора
 
-База ведётся на GitHub для совместного редактирования, версионирования и удобного поиска.
-
 ## Структура
 
 ```
-├── README.md                  # Этот файл
+├── README.md
 ├── CONTRIBUTING.md
+├── LICENSE
 ├── docs/
 │   ├── 01-overview.md
 │   ├── 02-threat-models.md
 │   ├── 03-architecture-principles.md
 │   ├── 04-identity-and-access.md
 │   ├── 05-isolation-sandboxing.md
-│   ├── 06-tools-mcp-security.md
-│   ├── 07-memory-context.md
-│   ├── 08-observability-audit.md
-│   └── 09-governance.md
+│   └── … (остальные разделы по мере наполнения)
 ├── resources/
 │   └── awesome-links.md
-└── templates/                 # (будущие шаблоны threat models, risk registers)
+└── templates/                 # будущие шаблоны threat models, risk registers
 ```
 
 ## Как использовать
@@ -43,28 +108,25 @@
 3. Применяйте к своей платформе: identity, sandbox, tools, memory, audit.
 4. Дополняйте базу — все материалы с ссылками на первоисточники.
 
-## Примеры реализаций подобных баз знаний
+## Примеры похожих баз
 
-- [Awesome Agentic AI Security](https://github.com/natnew/Awesome-Agentic-AI-Security) — структурированная карта рисков, атак, защит, паттернов.
-- [ai-security-wiki (DASF)](https://github.com/MathBorgess/ai-security-wiki) — связанный Markdown-вики + MCP + граф знаний.
-- [OWASP Secure Agent Playbook](https://github.com/OWASP/secure-agent-playbook) — playbooks, skills, agents для security-задач.
-- [OWASP AI Exchange](https://owaspai.org/) / GitHub-репозиторий — living documents по AI security.
-- [AI Security Corpus](https://github.com/AnthonyHerman/ai-security-corpus) — большая коллекция ссылок.
-- [GitHub Agentic Workflows Security Architecture Spec](https://github.com/github/gh-aw/blob/main/specs/security-architecture-spec.md) — формальная спецификация с гарантиями.
+- [Awesome Agentic AI Security](https://github.com/natnew/Awesome-Agentic-AI-Security)
+- [ai-security-wiki (DASF)](https://github.com/MathBorgess/ai-security-wiki)
+- [OWASP Secure Agent Playbook](https://github.com/OWASP/secure-agent-playbook)
+- [OWASP AI Exchange](https://owaspai.org/)
+- [AI Security Corpus](https://github.com/AnthonyHerman/ai-security-corpus)
+- [GitHub Agentic Workflows Security Architecture Spec](https://github.com/github/gh-aw/blob/main/specs/security-architecture-spec.md)
 
-## Источники и предыдущая информация проекта
+## Ключевые внешние источники
 
-На момент создания базы (декабрь 2026) в проектной памяти и файлах workspace не было накопленной специфичной информации по конкретной платформе. База стартует с публичных стандартов, исследований и best practices. Все новые материалы проекта будут добавляться с указанием источников.
-
-**Ключевые внешние источники (актуально на 2026):**
-- OWASP Top 10 for Agentic Applications 2026 (опубликован ~9 декабря 2025)
-- MITRE ATLAS (Adversarial Threat Landscape for AI Systems)
+- OWASP Top 10 for Agentic Applications
+- MITRE ATLAS
 - NIST AI RMF и Generative AI Profile
-- Документация и блоги GitHub по agentic security
+- Документация GitHub по agentic security
 - OWASP GenAI Security Project
 
-Подробные ссылки — в `resources/awesome-links.md` и соответствующих документах.
+Подробные ссылки — в `resources/awesome-links.md`.
 
 ---
 
-*База открыта для дополнений. Используйте Issues и Pull Requests.*
+*Открыто для дополнений через Issues и Pull Requests.*
