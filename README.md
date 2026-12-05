@@ -97,7 +97,9 @@ Full link list: `resources/awesome-links.md`.
 │   ├── 03-architecture-principles.md
 │   ├── 04-identity-and-access.md
 │   ├── 05-isolation-sandboxing.md
-│   └── … (остальные разделы по мере наполнения)
+│   ├── 06-tools-mcp-security.md
+│   ├── 07-memory-context.md
+│   └── 08-observability-audit.md
 ├── resources/
 │   └── awesome-links.md
 └── templates/                 # будущие шаблоны threat models, risk registers
