@@ -16,7 +16,7 @@ Markdown wiki covering threat models, architecture principles, and curated refer
 - Defense patterns: isolation, least privilege, zero trust for agents
 - Notes from real implementations (GitHub Agentic Workflows, OWASP guides)
 - Links to standards, tools, and research
-- Room for checklists and templates
+- Governance, incident response, and fillable templates
 
 ## Structure
 
@@ -32,7 +32,9 @@ Markdown wiki covering threat models, architecture principles, and curated refer
 │   ├── 05-isolation-sandboxing.md
 │   ├── 06-tools-mcp-security.md
 │   ├── 07-memory-context.md
-│   └── 08-observability-audit.md
+│   ├── 08-observability-audit.md
+│   ├── 09-governance.md
+│   └── 10-incident-response.md
 ├── resources/
 │   └── awesome-links.md
 └── templates/
@@ -102,7 +104,9 @@ Full link list: `resources/awesome-links.md`.
 │   ├── 05-isolation-sandboxing.md
 │   ├── 06-tools-mcp-security.md
 │   ├── 07-memory-context.md
-│   └── 08-observability-audit.md
+│   ├── 08-observability-audit.md
+│   ├── 09-governance.md
+│   └── 10-incident-response.md
 ├── resources/
 │   └── awesome-links.md
 └── templates/

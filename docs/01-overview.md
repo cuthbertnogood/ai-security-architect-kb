@@ -22,13 +22,17 @@
 | Tool / MCP Security | Контроль вызовов инструментов, tool poisoning | [06-tools-mcp-security.md](06-tools-mcp-security.md) |
 | Memory & Context | Защита от poisoning | [07-memory-context.md](07-memory-context.md) |
 | Observability | Логирование всех действий, аудит | [08-observability-audit.md](08-observability-audit.md) |
+| Governance | Роли, approvals, политики | [09-governance.md](09-governance.md) |
+| Incident response | Kill switch, forensics | [10-incident-response.md](10-incident-response.md) |
+| Шаблоны | Threat model, risk register | [templates/threat-model.md](../templates/threat-model.md), [templates/risk-register.md](../templates/risk-register.md) |
 
 ## Рекомендуемый порядок изучения
 
 1. Модели угроз → понять, от чего защищаемся.
 2. Архитектурные принципы → как строить защиту.
 3. Конкретные домены (identity, isolation, tools, memory).
-4. Governance и процессы.
+4. Governance и процессы → [09-governance.md](09-governance.md), шаблоны в `templates/`.
+5. Incident response → [10-incident-response.md](10-incident-response.md).
 
 ## Связанные стандарты и фреймворки
 
