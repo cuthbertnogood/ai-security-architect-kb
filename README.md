@@ -35,7 +35,9 @@ Markdown wiki covering threat models, architecture principles, and curated refer
 │   └── 08-observability-audit.md
 ├── resources/
 │   └── awesome-links.md
-└── templates/                 # future threat-model / risk-register templates
+└── templates/
+    ├── threat-model.md        # fillable threat model (ASI01–ASI10 + ATLAS)
+    └── risk-register.md       # risk register with L×I scoring and owners
 ```
 
 ## How to use
@@ -44,6 +46,7 @@ Markdown wiki covering threat models, architecture principles, and curated refer
 2. Read architecture principles in `docs/03-architecture-principles.md`.
 3. Apply to your stack: identity, sandbox, tools, memory, audit.
 4. Contribute via Issues / PRs — keep citations to primary sources.
+5. Start a threat model with `templates/threat-model.md` and track findings in `templates/risk-register.md`.
 
 ## Related projects
 
@@ -102,7 +105,9 @@ Full link list: `resources/awesome-links.md`.
 │   └── 08-observability-audit.md
 ├── resources/
 │   └── awesome-links.md
-└── templates/                 # будущие шаблоны threat models, risk registers
+└── templates/
+    ├── threat-model.md        # шаблон модели угроз (ASI01–ASI10 + ATLAS)
+    └── risk-register.md       # реестр рисков с оценкой L×I и владельцами
 ```
 
 ## Как использовать
@@ -111,6 +116,7 @@ Full link list: `resources/awesome-links.md`.
 2. Изучите архитектурные принципы в `docs/03-architecture-principles.md`.
 3. Применяйте к своей платформе: identity, sandbox, tools, memory, audit.
 4. Дополняйте базу — все материалы с ссылками на первоисточники.
+5. Начните модель угроз с `templates/threat-model.md`, а находки ведите в `templates/risk-register.md`.
 
 ## Примеры похожих баз
 
