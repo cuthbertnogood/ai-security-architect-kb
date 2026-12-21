@@ -28,6 +28,14 @@
 - [OWASP DevSecOps Guideline — AI Agent and MCP Security](https://owasp.github.io/DevSecOpsGuideline/2-Process/2-2-Develop/2-2-5-AI-Agent-and-MCP-Security/)
 - [OWASP Agent Memory Guard](https://github.com/OWASP/www-project-agent-memory-guard)
 
+## Коммерческие решения (примеры)
+
+- [Palo Alto Networks Prisma AIRS](https://www.paloaltonetworks.com/ai-security/prisma-airs) — AI Runtime Security / AI Firewall платформа
+- [Prisma AIRS Documentation](https://docs.paloaltonetworks.com/prisma-airs)
+- [AI Runtime Security Overview](https://docs.paloaltonetworks.com/prisma-airs/ai-runtime-security/airs-vm-firewall/ai-runtime-security-overview)
+- [Detect MCP Threats](https://docs.paloaltonetworks.com/prisma-airs/ai-runtime-security/airs-vm-firewall/detect-mcp-threats)
+- Внутренняя сводка: [docs/11-prisma-airs-ai-firewall.md](../docs/11-prisma-airs-ai-firewall.md)
+
 ## Дополнительно
 
 - Microsoft Entra Agent ID / security for AI
