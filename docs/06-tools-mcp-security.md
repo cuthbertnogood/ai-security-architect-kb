@@ -28,3 +28,8 @@
 **Связь с угрозами**: ASI02, ASI04, indirect prompt injection через tool output.
 
 **Источники**: OWASP Top 10 for Agentic Applications (ASI02, ASI04), MCP security discussions, GitHub gh-aw security spec.
+
+## Пример коммерческой реализации
+
+Подробная сводка по Prisma AIRS (AI Runtime Security) как примеру AI-firewall с политиками для MCP (AI Security Profiles, Access Policies, MCP Server):  
+→ [docs/11-prisma-airs-ai-firewall.md](./11-prisma-airs-ai-firewall.md)
