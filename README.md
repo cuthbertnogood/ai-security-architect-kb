@@ -15,6 +15,7 @@ Markdown wiki covering threat models, architecture principles, and curated refer
 - Threat models (OWASP Agentic Top 10, MITRE ATLAS, …)
 - Defense patterns: isolation, least privilege, zero trust for agents
 - Notes from real implementations (GitHub Agentic Workflows, OWASP guides)
+- Commercial solution examples (Prisma AIRS AI Firewall)
 - Links to standards, tools, and research
 - Governance, incident response, and fillable templates
 
@@ -34,7 +35,8 @@ Markdown wiki covering threat models, architecture principles, and curated refer
 │   ├── 07-memory-context.md
 │   ├── 08-observability-audit.md
 │   ├── 09-governance.md
-│   └── 10-incident-response.md
+│   ├── 10-incident-response.md
+│   └── 11-prisma-airs-ai-firewall.md   # commercial AI firewall / MCP policies example
 ├── resources/
 │   └── awesome-links.md
 └── templates/
@@ -47,8 +49,9 @@ Markdown wiki covering threat models, architecture principles, and curated refer
 1. Start with `docs/01-overview.md` and `docs/02-threat-models.md`.
 2. Read architecture principles in `docs/03-architecture-principles.md`.
 3. Apply to your stack: identity, sandbox, tools, memory, audit.
-4. Contribute via Issues / PRs — keep citations to primary sources.
-5. Start a threat model with `templates/threat-model.md` and track findings in `templates/risk-register.md`.
+4. See commercial example: `docs/11-prisma-airs-ai-firewall.md`.
+5. Contribute via Issues / PRs — keep citations to primary sources.
+6. Start a threat model with `templates/threat-model.md` and track findings in `templates/risk-register.md`.
 
 ## Related projects
 
@@ -66,6 +69,7 @@ Markdown wiki covering threat models, architecture principles, and curated refer
 - NIST AI RMF / Generative AI Profile
 - GitHub docs on agentic security
 - OWASP GenAI Security Project
+- Palo Alto Networks Prisma AIRS (AI Runtime Security)
 
 Full link list: `resources/awesome-links.md`.
 
@@ -87,6 +91,7 @@ Full link list: `resources/awesome-links.md`.
 - Угрозы и модели угроз (OWASP Agentic Top 10, MITRE ATLAS и др.)
 - Архитектурные принципы и паттерны защиты (defense-in-depth, изоляция, least privilege, zero trust для агентов)
 - Лучшие практики из реальных реализаций (GitHub Agentic Workflows, OWASP guides, enterprise подходы)
+- Примеры коммерческих решений (Prisma AIRS AI Firewall)
 - Ссылки на источники, стандарты, инструменты и исследования
 - Чек-листы, шаблоны и рекомендации для архитектора
 
@@ -106,7 +111,8 @@ Full link list: `resources/awesome-links.md`.
 │   ├── 07-memory-context.md
 │   ├── 08-observability-audit.md
 │   ├── 09-governance.md
-│   └── 10-incident-response.md
+│   ├── 10-incident-response.md
+│   └── 11-prisma-airs-ai-firewall.md   # пример коммерческого AI-firewall и политик MCP
 ├── resources/
 │   └── awesome-links.md
 └── templates/
@@ -119,8 +125,9 @@ Full link list: `resources/awesome-links.md`.
 1. Начните с `docs/01-overview.md` и `docs/02-threat-models.md`.
 2. Изучите архитектурные принципы в `docs/03-architecture-principles.md`.
 3. Применяйте к своей платформе: identity, sandbox, tools, memory, audit.
-4. Дополняйте базу — все материалы с ссылками на первоисточники.
-5. Начните модель угроз с `templates/threat-model.md`, а находки ведите в `templates/risk-register.md`.
+4. Смотрите коммерческий пример: `docs/11-prisma-airs-ai-firewall.md`.
+5. Дополняйте базу — все материалы с ссылками на первоисточники.
+6. Начните модель угроз с `templates/threat-model.md`, а находки ведите в `templates/risk-register.md`.
 
 ## Примеры похожих баз
 
@@ -138,6 +145,7 @@ Full link list: `resources/awesome-links.md`.
 - NIST AI RMF и Generative AI Profile
 - Документация GitHub по agentic security
 - OWASP GenAI Security Project
+- Palo Alto Networks Prisma AIRS
 
 Подробные ссылки — в `resources/awesome-links.md`.
 
