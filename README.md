@@ -16,6 +16,7 @@ Markdown wiki covering threat models, architecture principles, and curated refer
 - Defense patterns: isolation, least privilege, zero trust for agents
 - Notes from real implementations (GitHub Agentic Workflows, OWASP guides)
 - Commercial solution examples (Prisma AIRS AI Firewall)
+- Practical controls for CLI agents (Cursor / Claude Code) + MCP to production systems
 - Links to standards, tools, and research
 - Governance, incident response, and fillable templates
 
@@ -36,7 +37,8 @@ Markdown wiki covering threat models, architecture principles, and curated refer
 │   ├── 08-observability-audit.md
 │   ├── 09-governance.md
 │   ├── 10-incident-response.md
-│   └── 11-prisma-airs-ai-firewall.md   # commercial AI firewall / MCP policies example
+│   ├── 11-prisma-airs-ai-firewall.md   # commercial AI firewall / MCP policies example
+│   └── 12-cloud-models-and-mcp-controls.md   # risks of cloud models + practical MCP controls for CLI agents
 ├── resources/
 │   └── awesome-links.md
 └── templates/
@@ -50,8 +52,9 @@ Markdown wiki covering threat models, architecture principles, and curated refer
 2. Read architecture principles in `docs/03-architecture-principles.md`.
 3. Apply to your stack: identity, sandbox, tools, memory, audit.
 4. See commercial example: `docs/11-prisma-airs-ai-firewall.md`.
-5. Contribute via Issues / PRs — keep citations to primary sources.
-6. Start a threat model with `templates/threat-model.md` and track findings in `templates/risk-register.md`.
+5. Practical CLI + MCP controls: `docs/12-cloud-models-and-mcp-controls.md`.
+6. Contribute via Issues / PRs — keep citations to primary sources.
+7. Start a threat model with `templates/threat-model.md` and track findings in `templates/risk-register.md`.
 
 ## Related projects
 
@@ -92,6 +95,7 @@ Full link list: `resources/awesome-links.md`.
 - Архитектурные принципы и паттерны защиты (defense-in-depth, изоляция, least privilege, zero trust для агентов)
 - Лучшие практики из реальных реализаций (GitHub Agentic Workflows, OWASP guides, enterprise подходы)
 - Примеры коммерческих решений (Prisma AIRS AI Firewall)
+- Практические контроли для CLI-агентов (Cursor / Claude Code) + MCP к продуктивным системам
 - Ссылки на источники, стандарты, инструменты и исследования
 - Чек-листы, шаблоны и рекомендации для архитектора
 
@@ -112,7 +116,8 @@ Full link list: `resources/awesome-links.md`.
 │   ├── 08-observability-audit.md
 │   ├── 09-governance.md
 │   ├── 10-incident-response.md
-│   └── 11-prisma-airs-ai-firewall.md   # пример коммерческого AI-firewall и политик MCP
+│   ├── 11-prisma-airs-ai-firewall.md   # пример коммерческого AI-firewall и политик MCP
+│   └── 12-cloud-models-and-mcp-controls.md   # риски облачных моделей + практические контроли MCP для CLI-агентов
 ├── resources/
 │   └── awesome-links.md
 └── templates/
@@ -126,8 +131,9 @@ Full link list: `resources/awesome-links.md`.
 2. Изучите архитектурные принципы в `docs/03-architecture-principles.md`.
 3. Применяйте к своей платформе: identity, sandbox, tools, memory, audit.
 4. Смотрите коммерческий пример: `docs/11-prisma-airs-ai-firewall.md`.
-5. Дополняйте базу — все материалы с ссылками на первоисточники.
-6. Начните модель угроз с `templates/threat-model.md`, а находки ведите в `templates/risk-register.md`.
+5. Практические контроли CLI + MCP: `docs/12-cloud-models-and-mcp-controls.md`.
+6. Дополняйте базу — все материалы с ссылками на первоисточники.
+7. Начните модель угроз с `templates/threat-model.md`, а находки ведите в `templates/risk-register.md`.
 
 ## Примеры похожих баз
 
