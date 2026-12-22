@@ -1,87 +1,74 @@
-# Prisma AIRS — пример коммерческого AI-firewall / Runtime Security
+# Prisma AIRS — платформа AI-security (AI Firewall / Runtime Security)
 
-**Prisma AIRS** (AI Runtime Security) — платформа Palo Alto Networks для защиты AI-приложений, моделей, агентов и инфраструктуры на всём жизненном цикле (development → runtime → governance).
+**Prisma AIRS** — единая модульная платформа Palo Alto Networks для защиты AI-приложений, моделей, агентов и инфраструктуры на всём жизненном цикле: от supply chain и разработки до runtime-операций и непрерывного governance.
 
-Это один из наиболее зрелых коммерческих примеров «AI-firewall» для агентных систем и MCP.
+Официальный корень документации: [https://docs.paloaltonetworks.com/prisma-airs](https://docs.paloaltonetworks.com/prisma-airs)
 
-## Основные компоненты
+Платформа позиционируется как unified solution, покрывающая весь AI attack surface (модели, runtime, агенты, inventory).
 
-| Компонент | Назначение |
-|----------|------------|
-| **AI Runtime Security** | Runtime-защита (файрвол + API). Главный «ИИ-файрвол». |
-| **AI Gateway** | Централизованный control plane: политики, доступ, observability для LLM и агентов. |
-| **AI Agent Identity** | Zero-trust идентификация агентов и MCP-workflow. |
-| **AI Supply Chain Security** | Сканирование моделей и артефактов до деплоя. |
-| **AI Red Teaming / Posture** | Оценка рисков и симуляция атак. |
+## Архитектура: четыре независимых столпа
 
-Версия 3.0 сильно смещена в сторону **Agent Security Platform** (Discover → Assess → Protect).
+Платформа модульная. Можно развёрнуть один столп, несколько или все четыре — они не зависят друг от друга. Управление через Strata Cloud Manager.
 
-## AI Runtime Security — режимы работы
+| Столп | Назначение | Ключевые возможности |
+|-------|------------|--------------------|
+| **AI Runtime Security** | Реальное время: детект и блокировка AI-угроз в трафике приложений и агентов | Network Intercept (файрвол без правок кода) + API Intercept (SDK/API). Защита от prompt injection, memory poisoning, tool misuse, data leakage, MitM и др. |
+| **AI Supply Chain Security** | Защита артефактов до production | AI Model Security (скан GGUF/Pickle/PyTorch/Safetensors) + Agent Artifact Scanning (код, skills, tools). >1.9 млн моделей Hugging Face просканировано, >9 тыс. critical уязвимостей. |
+| **AI Red Teaming** | Проактивное стресс-тестирование AI-систем | 50+ техник, 500+ сценариев. Отчёты <5 часов. Библиотека атак от Unit 42 + Huntr (>18 тыс. исследователей). |
+| **AI Gateway** | Централизованный control plane: доступ, governance, observability | 1600+ LLM, 50+ провайдеров. Unified LLM / MCP / Agent Gateway. SaaS или Hybrid. Guardrails, prompt management, AI Catalog. На базе Portkey. |
 
-### Network Intercept (файрвол без изменения кода)
-- Программный firewall (на базе VM-Series / PAN-OS).
-- Инспектирует AI-трафик **inline** на сетевом уровне.
-- Деплой: AWS / Azure / GCP, Kubernetes (Hyperscale Security Fabric, Istio), private cloud / on-prem, Managed SaaS Firewall (для serverless, например Amazon Bedrock Agents).
-- Управление: Strata Cloud Manager или Panorama.
+Дополнительные возможности (из корня документации):
+- **AI Agent Identity** — zero-trust для агентов и MCP (OAuth 2.1, fine-grained access policies, dual-attribution audit).
+- **AI Inventory** — discovery агентов, моделей, workloads и трафика.
+- **Activation and Onboarding** — лицензии, deployment profiles, cloud onboarding.
 
-### API Intercept (встраивание в код)
-- REST API или Python SDK внутри приложения/агента.
-- Одни и те же политики, что и у Network Intercept.
+Источник архитектуры: [Prisma AIRS Platform Architecture](https://docs.paloaltonetworks.com/prisma-airs/getting-started/prisma-airs-platform-architecture)
 
-## От чего защищает (AI Security Profile)
+## AI Runtime Security — основной «ИИ-файрвол»
 
-- Prompt injection и jailbreak (30+ вариантов)
-- Утечки чувствительных данных (DLP)
-- Вредоносный контент в ответах модели (URL, malware)
-- Атаки на агентов: memory poisoning, tool misuse, goal hijacking
-- MCP-угрозы (context poisoning, credential leakage в tool calls)
-- Toxic content, malicious code, database query abuse
+### Network Intercept
+Inline программный firewall (на базе VM-Series / PAN-OS). Инспектирует трафик без изменения кода приложения.
 
-Покрытие хорошо ложится на OWASP LLM Top 10 и OWASP для агентных приложений.
+Деплой:
+- Public cloud (AWS, Azure, GCP)
+- Kubernetes (Hyperscale Security Fabric, поддержка Istio)
+- Private cloud / on-prem
+- Managed SaaS Firewall (для serverless, например Amazon Bedrock Agents)
 
-## Политики для MCP
+### API Intercept
+Встраивание через REST API или Python SDK. Оба режима используют одну и ту же политику (AI Security Profile).
 
-Два уровня:
+Управление: Strata Cloud Manager или Panorama.
+
+## Политики для MCP (практический уровень)
 
 ### 1. Контентная защита — AI Security Profile
+Сканирование MCP tool call input/output.
 
-Сканирование tool call input/output.
+Рекомендуемый профиль:
 
-**Рекомендуемый профиль для MCP-агентов:**
+| Protection Type | Detector | Action | Назначение |
+|-----------------|----------|--------|------------|
+| AI Model Protection | Prompt Injection | Block | Context poisoning |
+| AI Data Protection | Sensitive Data Detection | Block | Credential / PII leakage |
+| AI Data Protection | Database Security | Block | Ограничение SQL (напр. только SELECT) |
+| AI Application Protection | Malicious URL | Block | Вредоносные ссылки в tool I/O |
+| AI Agent Protection | Tool Misuse | Alert / Block | Аномальные вызовы |
+| Custom Topic Guardrails | Свои правила | Block | Запрет опасных команд |
 
-| Protection Type          | Detector                     | Action | Назначение                          |
-|--------------------------|------------------------------|--------|------------------------------------|
-| AI Model Protection      | Prompt Injection             | Block  | Context poisoning                  |
-| AI Data Protection       | Sensitive Data Detection     | Block  | Credential / PII leakage           |
-| AI Data Protection       | Database Security            | Block  | Ограничение типов SQL (напр. только SELECT) |
-| AI Application Protection| Malicious URL                | Block  | Вредоносные ссылки в tool I/O       |
-| AI Agent Protection      | Tool Misuse                  | Alert/Block | Аномальные вызовы               |
-| Custom Topic Guardrails  | Свои правила                  | Block  | Например, запрет опасных команд        |
-
-**Действия:** Block / Alert / Allow (с ноября 2026 стандартизированы).
-
-**Пример детектирования:** tool input содержит `rm -rf` + wget вредоносного скрипта, output — номер карты → блокировка по context poisoning + credential leakage.
+Действия: **Block / Alert / Allow**.
 
 ### 2. Доступ — AI Gateway Access Policies (Agent Identity)
+Контроль, какие агенты от имени каких пользователей могут вызывать какие MCP-инструменты.
 
-Контроль, **какие агенты** от имени каких пользователей могут вызывать **какие MCP-инструменты**.
-
-**Пример политики:**
-- Agents: `finance-agent`, `hr-assistant`
+Пример:
+- Agents: `finance-agent`
 - Users: группа `Finance Team`
-- MCP Servers & Tools:
-  - `internal-db-mcp`: разрешены `get_balance`, `list_transactions`; запрещены `execute_sql`, `delete`
-  - `github-mcp`: только read-операции
+- MCP: `internal-db-mcp` — только `get_balance`, `list_transactions`; запрет `execute_sql` / `delete`
 
 ### 3. Prisma AIRS MCP Server
+Централизованный MCP-сервер для сканирования. Рекомендуемый two-stage workflow: сначала prompt, затем response.
 
-Централизованный MCP-сервер для сканирования. Агент вызывает `pan_inline_scan` (или через relay).
-
-Рекомендуемый two-stage workflow:
-1. Сканировать prompt → если block — остановить.
-2. Сканировать response (с контекстом prompt) → если block — не отдавать.
-
-Конфигурация клиента (пример):
 ```json
 {
   "mcpServers": {
@@ -99,27 +86,45 @@
 
 ## Сводка по решению
 
-| Аспект                  | Подход Prisma AIRS                              |
-|--------------------------|---------------------------------------------------|
-| Без изменения кода        | Network Intercept (VM / Managed SaaS)             |
-| Глубокая интеграция       | API Intercept или MCP Server                      |
-| MCP tool security        | Сканирование I/O + Access Policies                 |
-| Управление               | Strata Cloud Manager / Panorama                   |
-| Интеллект                 | Precision AI + Unit 42 + Huntr + WildFire         |
-| Покрытие                  | Full AI lifecycle + агентные системы            |
+| Аспект | Подход Prisma AIRS |
+|--------|----------------------|
+| Модульность | 4 независимых столпа — берёшь только нужное |
+| Без правок кода | Network Intercept (VM / Managed SaaS) |
+| Глубокая интеграция | API Intercept или AI Gateway |
+| MCP | Сканирование I/O + Access Policies + MCP Server |
+| Control plane | AI Gateway (SaaS или Hybrid) + Strata Cloud Manager |
+| Supply chain | Сканирование моделей и agent artifacts до деплоя |
+| Оценка рисков | AI Red Teaming + AI Inventory |
+| Интеллект | Precision AI + Unit 42 + Huntr + WildFire |
 
 **Когда использовать как референс:**
-- Нужен enterprise-grade inline AI-firewall без правок кода.
-- Есть требования к единому control plane для агентов и MCP.
-- Важны DLP, prompt injection и tool-level controls в production.
+- Нужен enterprise-grade inline AI-firewall.
+- Требуется единый control plane для LLM, агентов и MCP.
+- Важны DLP, prompt injection, tool-level controls и supply-chain scanning в production.
+
+## Навигация по официальной документации
+
+| Хочу… | Начать с |
+|---------|----------|
+| Активировать лицензии и onboarding | Activation and Onboarding |
+| Защитить трафик без изменения кода | AI Runtime Security — Network Intercept |
+| Встроить защиту в код | AI Runtime Security — API Intercept |
+| Сканировать модели / agent artifacts | AI Supply Chain Security |
+| Провести red team | AI Red Teaming |
+| Управлять LLM/агентами через gateway | AI Gateway |
+| Найти все AI-активы | AI Inventory |
+| Защитить MCP / агентов по identity | AI Agent Identity |
+
+Полный гайд: [Where to Go from Here](https://docs.paloaltonetworks.com/prisma-airs/getting-started/prisma-airs-where-to-go)
 
 ## Официальные источники
 
-- [Prisma AIRS Documentation](https://docs.paloaltonetworks.com/prisma-airs)
-- [AI Runtime Security Overview](https://docs.paloaltonetworks.com/prisma-airs/ai-runtime-security/airs-vm-firewall/ai-runtime-security-overview)
+- [Prisma AIRS Documentation (root)](https://docs.paloaltonetworks.com/prisma-airs)
+- [Platform Architecture](https://docs.paloaltonetworks.com/prisma-airs/getting-started/prisma-airs-platform-architecture)
+- [AI Runtime Security](https://docs.paloaltonetworks.com/prisma-airs/ai-runtime-security)
 - [Detect MCP Threats](https://docs.paloaltonetworks.com/prisma-airs/ai-runtime-security/airs-vm-firewall/detect-mcp-threats)
-- [Prisma AIRS product page](https://www.paloaltonetworks.com/ai-security/prisma-airs)
+- [Product page](https://www.paloaltonetworks.com/ai-security/prisma-airs)
 
 ---
 
-*Материал добавлен в декабрь 2026 как практический пример коммерческого AI Runtime Security / MCP-firewall.*
+*Обновлено в декабрь 2026 на основе официального корня документации Prisma AIRS. Практический референс для архитектора ИБ.*
