@@ -36,6 +36,12 @@
 - [Detect MCP Threats](https://docs.paloaltonetworks.com/prisma-airs/ai-runtime-security/airs-vm-firewall/detect-mcp-threats)
 - Внутренняя сводка: [docs/11-prisma-airs-ai-firewall.md](../docs/11-prisma-airs-ai-firewall.md)
 
+## Практические контроли для CLI-агентов и MCP
+
+- Внутренний гайд: риски подключения Cursor CLI / Claude Code к облачным моделям + примеры permissions, hooks и least-privilege MCP — [docs/12-cloud-models-and-mcp-controls.md](../docs/12-cloud-models-and-mcp-controls.md)
+- [OWASP Agent Control Standard (ACS)](https://owasp-genai-acs.org/) — runtime control plane с Guardian dispositions (allow/deny/modify/ask/defer)
+- Claude Code security documentation и permission model (deny/ask/allow, auto mode, hooks)
+
 ## Дополнительно
 
 - Microsoft Entra Agent ID / security for AI
