@@ -35,6 +35,7 @@
 - [AI Runtime Security Overview](https://docs.paloaltonetworks.com/prisma-airs/ai-runtime-security/airs-vm-firewall/ai-runtime-security-overview)
 - [Detect MCP Threats](https://docs.paloaltonetworks.com/prisma-airs/ai-runtime-security/airs-vm-firewall/detect-mcp-threats)
 - Внутренняя сводка: [docs/11-prisma-airs-ai-firewall.md](../docs/11-prisma-airs-ai-firewall.md)
+- AI Inventory и Agent Discovery: [docs/13-ai-inventory-discovery.md](../docs/13-ai-inventory-discovery.md)
 
 ## Практические контроли для CLI-агентов и MCP
 
