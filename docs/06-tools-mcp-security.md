@@ -33,3 +33,8 @@
 
 Подробная сводка по Prisma AIRS (AI Runtime Security) как примеру AI-firewall с политиками для MCP (AI Security Profiles, Access Policies, MCP Server):  
 → [docs/11-prisma-airs-ai-firewall.md](./11-prisma-airs-ai-firewall.md)
+
+## Практические контроли для CLI-агентов
+
+Подробный гайд по рискам подключения агентов (Cursor CLI, Claude Code) к облачным моделям и примерам контролей (permissions, hooks, least privilege), чтобы не допустить деструктивных действий в продуктивные системы через MCP:  
+→ [docs/12-cloud-models-and-mcp-controls.md](./12-cloud-models-and-mcp-controls.md)
